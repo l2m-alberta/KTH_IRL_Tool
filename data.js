@@ -94,6 +94,81 @@ window.KTH_IRL_DATA = {
       ]
     },
     {
+      id: "BRL",
+      name: "Business Readiness Level",
+      shortName: "Business",
+      acronym: "BRL",
+      goal: "Can this create sustainable economic value?",
+      version: "Lab2Market Validate Rubric",
+      criteriaType: "bullets",
+      definitionNote: "Where Validate aims to bring you: BRL 2 to BRL 3 (with strong teams reaching BRL 4 if 100 interviews target is reached + if TRL allows for it).",
+      levels: [
+        {
+          level: 1,
+          summary: "Unclear business idea",
+          criteria: [
+            "Vague value proposition; little insight into market size or competitors."
+          ]
+        },
+        {
+          level: 2,
+          summary: "Initial business concept",
+          criteria: [
+            "Structured value proposition drafted; initial list of competitors/alternatives. (Unique Value Proposition + Unfair Advantage boxes of Lean Canvas completed)."
+          ]
+        },
+        {
+          level: 3,
+          summary: "Business model & market map",
+          criteria: [
+            "First Lean Canvas completed, TAM/SAM market size estimates, and competitor positioning matrix completed. Hypothesis validation loop with customer feedback."
+          ]
+        },
+        {
+          level: 4,
+          summary: "First economic calculations",
+          criteria: [
+            "Well defined possible target market(s) description and initial cost/revenue calculations showing potential economic viability."
+          ]
+        },
+        {
+          level: 5,
+          summary: "Market feedback on pricing",
+          criteria: [
+            "Key business assumptions—especially willingness to pay and pricing—validated via customer feedback."
+          ]
+        },
+        {
+          level: 6,
+          summary: "Validated by pilot/test sales",
+          criteria: [
+            "Business model tested in a realistic commercial scenario (pre-order, pilot, or test sale)."
+          ]
+        },
+        {
+          level: 7,
+          summary: "Commercial viability (proven sales)",
+          criteria: [
+            "Proven commercial sales (BRL 7): business model validated by first sales on commercial terms to several customers, with target market, sales estimates, and USPs validated by market feedback."
+          ]
+        },
+        {
+          level: 8,
+          summary: "Viable sales & repeatable growth",
+          criteria: [
+            "Proven commercial sales (BRL 7) scaling into profitable, repeatable growth (BRL 8–9): sales and metrics show business model viability, with sustainability integrated to create business value."
+          ]
+        },
+        {
+          level: 9,
+          summary: "Commercial viability & scale",
+          criteria: [
+            "Scaling into profitable, repeatable growth (BRL 8–9): business model is operational and proven to meet/exceed expectations on profit, growth, scalability, and balanced sustainability metrics."
+          ]
+        }
+      ]
+    },
+    {
       id: "TRL",
       name: "Technology Readiness Level",
       shortName: "Technology",
@@ -182,81 +257,6 @@ window.KTH_IRL_DATA = {
           criteria: [
             "Complete technology is scalable and proven to work in actual operations by several users over time.",
             "Continuous development, improvement, optimization of technology and production is ongoing."
-          ]
-        }
-      ]
-    },
-    {
-      id: "BRL",
-      name: "Business Readiness Level",
-      shortName: "Business",
-      acronym: "BRL",
-      goal: "Can this create sustainable economic value?",
-      version: "Lab2Market Validate Rubric",
-      criteriaType: "bullets",
-      definitionNote: "Where Validate aims to bring you: BRL 2 to BRL 3 (with strong teams reaching BRL 4 if 100 interviews target is reached + if TRL allows for it).",
-      levels: [
-        {
-          level: 1,
-          summary: "Unclear business idea",
-          criteria: [
-            "Vague value proposition; little insight into market size or competitors."
-          ]
-        },
-        {
-          level: 2,
-          summary: "Initial business concept",
-          criteria: [
-            "Structured value proposition drafted; initial list of competitors/alternatives. (Unique Value Proposition + Unfair Advantage boxes of Lean Canvas completed)."
-          ]
-        },
-        {
-          level: 3,
-          summary: "Business model & market map",
-          criteria: [
-            "First Lean Canvas completed, TAM/SAM market size estimates, and competitor positioning matrix completed. Hypothesis validation loop with customer feedback."
-          ]
-        },
-        {
-          level: 4,
-          summary: "First economic calculations",
-          criteria: [
-            "Well defined possible target market(s) description and initial cost/revenue calculations showing potential economic viability."
-          ]
-        },
-        {
-          level: 5,
-          summary: "Market feedback on pricing",
-          criteria: [
-            "Key business assumptions—especially willingness to pay and pricing—validated via customer feedback."
-          ]
-        },
-        {
-          level: 6,
-          summary: "Validated by pilot/test sales",
-          criteria: [
-            "Business model tested in a realistic commercial scenario (pre-order, pilot, or test sale)."
-          ]
-        },
-        {
-          level: 7,
-          summary: "Commercial viability (proven sales)",
-          criteria: [
-            "Proven commercial sales (BRL 7): business model validated by first sales on commercial terms to several customers, with target market, sales estimates, and USPs validated by market feedback."
-          ]
-        },
-        {
-          level: 8,
-          summary: "Viable sales & repeatable growth",
-          criteria: [
-            "Proven commercial sales (BRL 7) scaling into profitable, repeatable growth (BRL 8–9): sales and metrics show business model viability, with sustainability integrated to create business value."
-          ]
-        },
-        {
-          level: 9,
-          summary: "Commercial viability & scale",
-          criteria: [
-            "Scaling into profitable, repeatable growth (BRL 8–9): business model is operational and proven to meet/exceed expectations on profit, growth, scalability, and balanced sustainability metrics."
           ]
         }
       ]
