@@ -1,4 +1,4 @@
--- Run this once in your Supabase project's SQL Editor
+-- Run this in your Supabase project's SQL Editor
 -- (Supabase Dashboard -> SQL Editor -> New Query -> Run)
 
 CREATE TABLE IF NOT EXISTS public.submissions (
@@ -14,8 +14,22 @@ CREATE TABLE IF NOT EXISTS public.submissions (
   brl SMALLINT NOT NULL CHECK (brl BETWEEN 1 AND 9),
   iprl SMALLINT NOT NULL CHECK (iprl BETWEEN 1 AND 9),
   tmrl SMALLINT NOT NULL CHECK (tmrl BETWEEN 1 AND 9),
-  frl SMALLINT NOT NULL CHECK (frl BETWEEN 1 AND 9)
+  frl SMALLINT NOT NULL CHECK (frl BETWEEN 1 AND 9),
+  crl_evidence TEXT NOT NULL DEFAULT '',
+  trl_evidence TEXT NOT NULL DEFAULT '',
+  brl_evidence TEXT NOT NULL DEFAULT '',
+  iprl_evidence TEXT NOT NULL DEFAULT '',
+  tmrl_evidence TEXT NOT NULL DEFAULT '',
+  frl_evidence TEXT NOT NULL DEFAULT ''
 );
+
+-- Safe migration if the table already existed before evidence columns were added
+ALTER TABLE public.submissions ADD COLUMN IF NOT EXISTS crl_evidence TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.submissions ADD COLUMN IF NOT EXISTS trl_evidence TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.submissions ADD COLUMN IF NOT EXISTS brl_evidence TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.submissions ADD COLUMN IF NOT EXISTS iprl_evidence TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.submissions ADD COLUMN IF NOT EXISTS tmrl_evidence TEXT NOT NULL DEFAULT '';
+ALTER TABLE public.submissions ADD COLUMN IF NOT EXISTS frl_evidence TEXT NOT NULL DEFAULT '';
 
 -- Lock down direct public/anon access; only the server-side
 -- Vercel functions using SUPABASE_SERVICE_ROLE_KEY can read/write.

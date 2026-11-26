@@ -1552,6 +1552,34 @@ body {
   flex: 1 1 220px;
 }
 
+.evidence-field {
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-evidence {
+  margin: 0.65rem 0 0.75rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--brand-primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+}
+
+.summary-evidence-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
 @media (max-width: 760px) {
   .intake-grid,
   .results-intake-grid,

@@ -27,6 +27,7 @@
   const state = {
     activeDimIndex: 0,
     scores: {}, // { CRL: 8, ... }
+    evidence: {}, // { CRL: "...", ... }
     intake: {
       fullName: "",
       email: "",
@@ -43,7 +44,8 @@
       savedId: null,
       createdAt: null,
       intake: null,
-      scores: null
+      scores: null,
+      evidence: null
     },
     submissions: [],
     adminPassword: ""
@@ -76,6 +78,8 @@
     dimDefNote: document.getElementById("dim-definition-note"),
     levelRadiogroup: document.getElementById("level-radiogroup"),
     levelDetailsContainer: document.getElementById("level-details-container"),
+    dimensionEvidenceLabel: document.getElementById("dimension-evidence-label"),
+    dimensionEvidence: document.getElementById("dimension-evidence"),
     allLevelsPanel: document.getElementById("all-levels-panel"),
     allLevelsList: document.getElementById("all-levels-list"),
     formValidationMsg: document.getElementById("form-validation-msg"),
@@ -127,6 +131,7 @@
     try {
       const payload = {
         scores: state.scores,
+        evidence: state.evidence,
         intake: state.intake,
         activeDimIndex: state.activeDimIndex
       };
@@ -147,6 +152,13 @@
             const val = Number(parsed.scores[dim.id]);
             if (Number.isInteger(val) && val >= 1 && val <= 9) {
               state.scores[dim.id] = val;
+            }
+          });
+        }
+        if (parsed.evidence && typeof parsed.evidence === "object") {
+          DATA.dimensions.forEach((dim) => {
+            if (typeof parsed.evidence[dim.id] === "string") {
+              state.evidence[dim.id] = parsed.evidence[dim.id];
             }
           });
         }
@@ -337,13 +349,19 @@
   }
 
   async function submitToDatabase() {
+    const evidencePayload = {};
+    DATA.dimensions.forEach((d) => {
+      evidencePayload[d.id] = String(state.evidence[d.id] || "").trim();
+    });
+
     const payload = {
       fullName: state.intake.fullName.trim(),
       email: state.intake.email.trim(),
       academicInstitution: state.intake.academicInstitution.trim(),
       ventureWebsite: normalizeWebsiteUrl(state.intake.ventureWebsite),
       ventureDetails: state.intake.ventureDetails.trim(),
-      scores: { ...state.scores }
+      scores: { ...state.scores },
+      evidence: evidencePayload
     };
 
     const res = await fetch("/api/submissions", {
@@ -564,6 +582,8 @@
     renderLevelRadiogroup(dim, selectedLevel);
     renderLevelDetails(dim, selectedLevel);
     renderAllLevelsPanel(dim, selectedLevel);
+    els.dimensionEvidenceLabel.innerHTML = `Supporting Evidence for ${escapeHtml(dim.name)} (${escapeHtml(dim.acronym)}) <span class="required-mark" aria-hidden="true">*</span>`;
+    els.dimensionEvidence.value = state.evidence[dim.id] || "";
     renderProgress();
   }
 
@@ -891,9 +911,17 @@
       `;
     }
 
+    const activeEvidence = ctx.evidence || state.evidence || {};
     els.resultsSummaryList.innerHTML = analysis.entries
       .map((e) => {
         const lvl = getLevelObj(e.dim, e.score);
+        const evText = String(activeEvidence[e.dim.id] || "").trim();
+        const evHtml = evText
+          ? `<div class="summary-evidence">
+               <span class="summary-evidence-label">Supporting Evidence</span>
+               <span>${escapeHtml(evText)}</span>
+             </div>`
+          : "";
         return `
           <article class="summary-dim-card">
             <div class="summary-dim-header">
@@ -901,6 +929,7 @@
               <span class="level-pill lvl-${e.score}">Level ${e.score} / 9</span>
             </div>
             <p class="summary-dim-text">${escapeHtml(lvl.summary)}</p>
+            ${evHtml}
             <details class="summary-details" ${state.expandAllCriteria ? "open" : ""}>
               <summary>Show detailed criteria for ${escapeHtml(e.dim.acronym)} ${e.score}</summary>
               ${renderCriteriaMarkup(e.dim, lvl)}
@@ -1090,6 +1119,12 @@
       "IPRL",
       "TMRL",
       "FRL",
+      "CRL Evidence",
+      "TRL Evidence",
+      "BRL Evidence",
+      "IPRL Evidence",
+      "TMRL Evidence",
+      "FRL Evidence",
       "Average",
       "Gap"
     ];
@@ -1101,6 +1136,7 @@
 
     const lines = [headers.map(csvCell).join(",")];
     list.forEach((s) => {
+      const ev = s.evidence || {};
       lines.push(
         [
           s.id,
@@ -1116,6 +1152,12 @@
           s.scores.IPRL,
           s.scores.TMRL,
           s.scores.FRL,
+          ev.CRL || "",
+          ev.TRL || "",
+          ev.BRL || "",
+          ev.IPRL || "",
+          ev.TMRL || "",
+          ev.FRL || "",
           s.average,
           s.spread
         ]
@@ -1209,6 +1251,22 @@
       return;
     }
 
+    const missingEvidence = DATA.dimensions.filter(
+      (d) => !String(state.evidence[d.id] || "").trim()
+    );
+    if (missingEvidence.length > 0) {
+      showValidationError(
+        `Please provide supporting evidence for all 6 dimensions. Still needed: ${missingEvidence.map((m) => m.acronym).join(", ")}.`
+      );
+      const firstMissingIdx = DATA.dimensions.findIndex((d) => d.id === missingEvidence[0].id);
+      if (firstMissingIdx !== -1 && firstMissingIdx !== state.activeDimIndex) {
+        state.activeDimIndex = firstMissingIdx;
+        renderActiveDimension();
+      }
+      els.dimensionEvidence.focus();
+      return;
+    }
+
     els.btnViewResults.disabled = true;
     els.btnViewResults.textContent = "Saving...";
 
@@ -1225,7 +1283,8 @@
           ventureWebsite: saved.ventureWebsite,
           ventureDetails: saved.ventureDetails
         },
-        scores: { ...saved.scores }
+        scores: { ...saved.scores },
+        evidence: { ...(saved.evidence || {}) }
       };
       await refreshDatabaseCount();
       showView("results");
@@ -1250,6 +1309,7 @@
 
   function restartAssessment() {
     state.scores = {};
+    state.evidence = {};
     state.intake = {
       fullName: "",
       email: "",
@@ -1264,7 +1324,8 @@
       savedId: null,
       createdAt: null,
       intake: null,
-      scores: null
+      scores: null,
+      evidence: null
     };
     syncIntakeInputsFromState();
     showValidationError("");
@@ -1373,6 +1434,13 @@
       }
     });
 
+    els.dimensionEvidence.addEventListener("input", (e) => {
+      const dim = getActiveDimension();
+      state.evidence[dim.id] = e.target.value;
+      showValidationError("");
+      saveDraft();
+    });
+
     els.levelDetailsContainer.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-select-level]");
       if (!btn) return;
@@ -1477,7 +1545,8 @@
             ventureWebsite: sub.ventureWebsite,
             ventureDetails: sub.ventureDetails
           },
-          scores: { ...sub.scores }
+          scores: { ...sub.scores },
+          evidence: { ...(sub.evidence || {}) }
         };
         showView("results");
         return;

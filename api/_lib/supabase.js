@@ -85,6 +85,14 @@ function rowToDto(row) {
     TMRL: row.tmrl,
     FRL: row.frl
   };
+  const evidence = {
+    CRL: row.crl_evidence || "",
+    TRL: row.trl_evidence || "",
+    BRL: row.brl_evidence || "",
+    IPRL: row.iprl_evidence || "",
+    TMRL: row.tmrl_evidence || "",
+    FRL: row.frl_evidence || ""
+  };
   const vals = Object.values(scores);
   const avg = vals.reduce((acc, v) => acc + v, 0) / vals.length;
   return {
@@ -96,6 +104,7 @@ function rowToDto(row) {
     ventureWebsite: row.venture_website || "",
     ventureDetails: row.venture_details,
     scores,
+    evidence,
     average: Math.round(avg * 100) / 100,
     spread: Math.max(...vals) - Math.min(...vals)
   };

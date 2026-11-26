@@ -47,10 +47,25 @@ def init_db():
                 brl INTEGER NOT NULL CHECK (brl BETWEEN 1 AND 9),
                 iprl INTEGER NOT NULL CHECK (iprl BETWEEN 1 AND 9),
                 tmrl INTEGER NOT NULL CHECK (tmrl BETWEEN 1 AND 9),
-                frl INTEGER NOT NULL CHECK (frl BETWEEN 1 AND 9)
+                frl INTEGER NOT NULL CHECK (frl BETWEEN 1 AND 9),
+                crl_evidence TEXT NOT NULL DEFAULT '',
+                trl_evidence TEXT NOT NULL DEFAULT '',
+                brl_evidence TEXT NOT NULL DEFAULT '',
+                iprl_evidence TEXT NOT NULL DEFAULT '',
+                tmrl_evidence TEXT NOT NULL DEFAULT '',
+                frl_evidence TEXT NOT NULL DEFAULT ''
             )
             """
         )
+        existing_cols = {
+            r["name"] for r in conn.execute("PRAGMA table_info(submissions)").fetchall()
+        }
+        for dim in REQUIRED_DIMENSIONS:
+            col = f"{dim.lower()}_evidence"
+            if col not in existing_cols:
+                conn.execute(
+                    f"ALTER TABLE submissions ADD COLUMN {col} TEXT NOT NULL DEFAULT ''"
+                )
         conn.commit()
 
 
@@ -63,6 +78,11 @@ def row_to_dict(row):
         "TMRL": row["tmrl"],
         "FRL": row["frl"],
     }
+    row_keys = set(row.keys())
+    evidence = {
+        dim: (row[f"{dim.lower()}_evidence"] if f"{dim.lower()}_evidence" in row_keys else "") or ""
+        for dim in REQUIRED_DIMENSIONS
+    }
     vals = list(scores.values())
     return {
         "id": row["id"],
@@ -74,6 +94,7 @@ def row_to_dict(row):
         "ventureDetails": row["venture_details"],
         "projectName": row["project_name"] or "",
         "scores": scores,
+        "evidence": evidence,
         "average": round(sum(vals) / len(vals), 2),
         "spread": max(vals) - min(vals),
     }
@@ -197,6 +218,17 @@ class IRLRequestHandler(SimpleHTTPRequestHandler):
                 return
             parsed_scores[dim] = val
 
+        evidence = data.get("evidence") or {}
+        parsed_evidence = {}
+        for dim in REQUIRED_DIMENSIONS:
+            text = str(evidence.get(dim, "")).strip()
+            if not text:
+                self.send_json(
+                    400, {"error": f"Supporting evidence is required for {dim}."}
+                )
+                return
+            parsed_evidence[dim] = text
+
         created_at = datetime.now(timezone.utc).isoformat()
 
         with get_db_connection() as conn:
@@ -205,8 +237,10 @@ class IRLRequestHandler(SimpleHTTPRequestHandler):
                 INSERT INTO submissions (
                     created_at, full_name, email, academic_institution,
                     venture_website, venture_details, project_name,
-                    crl, trl, brl, iprl, tmrl, frl
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    crl, trl, brl, iprl, tmrl, frl,
+                    crl_evidence, trl_evidence, brl_evidence,
+                    iprl_evidence, tmrl_evidence, frl_evidence
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     created_at,
@@ -222,6 +256,12 @@ class IRLRequestHandler(SimpleHTTPRequestHandler):
                     parsed_scores["IPRL"],
                     parsed_scores["TMRL"],
                     parsed_scores["FRL"],
+                    parsed_evidence["CRL"],
+                    parsed_evidence["TRL"],
+                    parsed_evidence["BRL"],
+                    parsed_evidence["IPRL"],
+                    parsed_evidence["TMRL"],
+                    parsed_evidence["FRL"],
                 ),
             )
             new_id = cur.lastrowid

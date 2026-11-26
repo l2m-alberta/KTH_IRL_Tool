@@ -67,6 +67,19 @@ module.exports = async function handler(req, res) {
       parsedScores[dim] = val;
     }
 
+    const evidenceInput =
+      body.evidence && typeof body.evidence === "object" ? body.evidence : {};
+    const parsedEvidence = {};
+    for (const dim of REQUIRED_DIMENSIONS) {
+      const text = String(evidenceInput[dim] || "").trim();
+      if (!text) {
+        return res
+          .status(400)
+          .json({ error: `Supporting evidence is required for ${dim}.` });
+      }
+      parsedEvidence[dim] = text;
+    }
+
     try {
       const rows = await supabaseFetch("submissions", {
         method: "POST",
@@ -82,7 +95,13 @@ module.exports = async function handler(req, res) {
           brl: parsedScores.BRL,
           iprl: parsedScores.IPRL,
           tmrl: parsedScores.TMRL,
-          frl: parsedScores.FRL
+          frl: parsedScores.FRL,
+          crl_evidence: parsedEvidence.CRL,
+          trl_evidence: parsedEvidence.TRL,
+          brl_evidence: parsedEvidence.BRL,
+          iprl_evidence: parsedEvidence.IPRL,
+          tmrl_evidence: parsedEvidence.TMRL,
+          frl_evidence: parsedEvidence.FRL
         })
       });
 
