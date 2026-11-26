@@ -23,94 +23,72 @@ window.KTH_IRL_DATA = {
       name: "Customer Readiness Level",
       shortName: "Customer",
       acronym: "CRL",
-      goal: "Confirm customer need and interest",
-      version: "Version G released 2022",
+      goal: "Do people have this problem and want your solution?",
+      version: "Lab2Market Validate Rubric",
       criteriaType: "bullets",
-      definitionNote: null,
+      definitionNote: "Where Validate aims to bring you: CRL 3 to CRL 4 (with strong teams reaching CRL 5 if 100 interviews target is reached + if IPRL, TRL allows for it).",
       levels: [
         {
           level: 1,
-          summary: "Hypothesis of possible needs in the market.",
+          summary: "Hypothesis of market need",
           criteria: [
-            "Thinking (yourself) that a possible need/problem or opportunity might exist in a market",
-            "No clear hypotheses on who customers are, what problems exist, etc. If hypotheses exist they are unclear, speculative, and there is no proof or analysis to support assumptions",
-            "Limited or non-existing knowledge of the market and customers/users"
+            "You suspect a problem exists; no customer proof yet."
           ]
         },
         {
           level: 2,
-          summary: "Identified specific needs in the market.",
+          summary: "Specific needs identified",
           criteria: [
-            "Some market research is performed, typically derived from secondary sources",
-            "Brief familiarity with the market, possible customers and their problems/needs, and alternatives",
-            "There is a first reasonably clear description of the problem/need hypothesis"
+            "Secondary market research performed (TTO or Library resources - literature); initial problem/solution hypothesis drafted."
           ]
         },
         {
           level: 3,
-          summary: "First market feedback established.",
+          summary: "First market feedback",
           criteria: [
-            "Received feedback from primary market research, i.e. direct contacts with e.g. a few possible users/customers or persons with industry/market knowledge (experts)",
-            "A more developed understanding of possible customers and possible customer segments",
-            "The problem/need hypothesis is clear and updated after customer/user/expert feedback"
+            "Feedback from primary market research with at least 50 interviews with users/experts to refine your problem hypothesis. The problem/need hypothesis box of Lean Canvas is clear and updated after customer/user/expert feedback."
           ]
         },
         {
           level: 4,
-          summary: "Confirmed problem/need from several customers or users.",
+          summary: "Confirmed problem & buyer",
           criteria: [
-            "The problem/need and its importance is confirmed from multiple customers or users. Numbers are typically limited but depend on B2B/B2C and market structure (e.g. 5-10 in B2B, if market is concentrated 2-5 market leading customers, in B2C higher e.g. 10-20)",
-            "Customer segmentation with initial basic customer profiles in place",
-            "Identified who the user, paying customer, and decision maker is",
-            "A product/service hypothesis with clear positioning against customer alternatives is defined based on customer/user feedback"
+            "The problem/need and its importance is confirmed after conducting 100 interviews; you know who the user, payer, and decision-maker are (you have a complete Stakeholder map)."
           ]
         },
         {
           level: 5,
-          summary: "Established interest and relations with customers.",
+          summary: "Established customer interest",
           criteria: [
-            "Customers/users have expressed interest for the product/service and confirmed that it can solve customers’ problems/needs (i.e. initial problem-solution fit)",
-            "Established relationships with potential target customers/users providing input",
-            "Decided which target customers/segments to focus on first",
-            "Defined first sales pitch and value proposition adapted to target customer/segment"
+            "Decided which target customers/segments to focus on first. Secure relationships with target customers confirming problem urgency and initial pitch. Sales pitch and value proposition adapted to target customer/segment."
           ]
         },
         {
           level: 6,
-          summary: "Benefits confirmed by first customer testing.",
+          summary: "Benefits confirmed by testing",
           criteria: [
-            "Testing of product/service by customers/users has confirmed the customer value and benefits",
-            "Updated sales pitch and value proposition based on customer/user feedback",
-            "Defined first sales/user acquisition process and initiated structured sales activities",
-            "Identified possible partners or key stakeholders relevant to reach customers/users"
+            "Customers test an early version/prototype and confirm it solves their problem (Problem-Solution Fit)."
           ]
         },
         {
           level: 7,
-          summary: "Customers in extended testing or first test sales. Small number of active users.",
+          summary: "Test sales (paid pilots/agreements)",
           criteria: [
-            "Customer agreements in place - first sales/test sales of early versions of product/service or customers/users engaged in product/service qualifications or extended testing",
-            "Small number of active users of early versions of product/service",
-            "Discussions initiated with partners to reach customers/users (when relevant)"
+            "Paid pilots/agreements (CRL 7): customer agreements in place for first test sales or extended qualification testing with a small number of active users."
           ]
         },
         {
           level: 8,
-          summary: "First commercial sales and implemented sales process. Substantial number of active users.",
+          summary: "First commercial sales",
           criteria: [
-            "Market ready product/service sold to customers at/near target market price",
-            "Substantial number of active users of market ready product/service (initial customer traction)",
-            "Sales/user acquisition process implemented with dedicated people and support systems (CRM system, etc.)",
-            "Agreements in place with first partners to reach customers (when relevant)"
+            "Paid pilots/agreements (CRL 7) growing into repeatable commercial sales (CRL 8–9): market-ready product/service sold at or near target market price with an implemented sales process and substantial active users."
           ]
         },
         {
           level: 9,
-          summary: "Widespread sales that scale. Large number of active users with substantial growth.",
+          summary: "Scaling sales",
           criteria: [
-            "Widespread product deployment, sales to several customers in a repeatable and scalable way (including through partners when relevant)",
-            "Large and substantially growing number of active users (significant customer traction)",
-            "Company focuses on business development, customer acquisition, growth of sales, efforts to build user/customer demand, etc."
+            "Repeatable commercial sales (CRL 8–9): widespread product deployment and scalable sales to several customers with a large, substantially growing active user base."
           ]
         }
       ]
@@ -210,102 +188,75 @@ window.KTH_IRL_DATA = {
     },
     {
       id: "BRL",
-      name: "Business Model Readiness Level",
+      name: "Business Readiness Level",
       shortName: "Business",
       acronym: "BRL",
-      goal: "Establish that the concept can be financially, environmentally, and socially viable and feasible",
-      version: "Version D released 2025",
-      criteriaType: "aspects",
-      definitionNote: "Titled “Business Readiness Level – BRL” in the KTH IRL sheet; structured across four aspects: Business model, Market opportunity, Competition, and Sustainability.",
+      goal: "Can this create sustainable economic value?",
+      version: "Lab2Market Validate Rubric",
+      criteriaType: "bullets",
+      definitionNote: "Where Validate aims to bring you: BRL 2 to BRL 3 (with strong teams reaching BRL 4 if 100 interviews target is reached + if TRL allows for it).",
       levels: [
         {
           level: 1,
-          summary: "No or unclear description of business idea, market potential and competition.",
-          aspects: [
-            { aspect: "Business model", description: "Vague/unspecified description of business idea/value proposition/business model." },
-            { aspect: "Market opportunity", description: "Little insight into the market and its potential and size." },
-            { aspect: "Competition", description: "Little insight into competition and/or alternative solutions." },
-            { aspect: "Sustainability", description: "None or very low awareness of how sustainability aspects could affect the business idea." }
+          summary: "Unclear business idea",
+          criteria: [
+            "Vague value proposition; little insight into market size or competitors."
           ]
         },
         {
           level: 2,
-          summary: "Description of possible business concept, market opportunity and competition. Some insight into sustainability aspects of business.",
-          aspects: [
-            { aspect: "Business model", description: "Business concept described in structured form, e.g. value proposition (NABC)." },
-            { aspect: "Market opportunity", description: "Initial overview of markets and their potential market size." },
-            { aspect: "Competition", description: "Listed some competitors and/or alternative solutions." },
-            { aspect: "Sustainability", description: "Some insight into sustainability aspects of business (e.g. why and how sustainability) ." }
+          summary: "Initial business concept",
+          criteria: [
+            "Structured value proposition drafted; initial list of competitors/alternatives. (Unique Value Proposition + Unfair Advantage boxes of Lean Canvas completed)."
           ]
         },
         {
           level: 3,
-          summary: "Description of business model, target market(s) and competitive landscape.",
-          aspects: [
-            { aspect: "Business model", description: "Draft of business model described e.g. in canvas format." },
-            { aspect: "Market opportunity", description: "First description of possible target market(s) with estimates of market size (TAM, SAM)." },
-            { aspect: "Competition", description: "Description of competition/competitive landscape e.g. in a matrix or positioning map." },
-            { aspect: "Sustainability", description: "First description of which SDG(s) the business could target" }
+          summary: "Business model & market map",
+          criteria: [
+            "First Lean Canvas completed, TAM/SAM market size estimates, and competitor positioning matrix completed. Hypothesis validation loop with customer feedback."
           ]
         },
         {
           level: 4,
-          summary: "First calculations indicate economically viable business model. First sustainability assessment of proposed business model.",
-          aspects: [
-            { aspect: "Business model", description: "First calculations of main costs and revenues (including pricing) show possible economic viability." },
-            { aspect: "Market opportunity", description: "Well defined possible target market(s) description (TAM, SAM, SOM, value chain, geographical scope)." },
-            { aspect: "Competition", description: "Suggested own positioning in competitive landscape." },
-            { aspect: "Sustainability", description: "SDG assessment outlining positive and negative impact of business." }
+          summary: "First economic calculations",
+          criteria: [
+            "Well defined possible target market(s) description and initial cost/revenue calculations showing potential economic viability."
           ]
         },
         {
           level: 5,
-          summary: "Market feedback on key assumptions of business model.",
-          aspects: [
-            { aspect: "Business model", description: "Key assumptions of business model (specifically willingness to pay and pricing) validated by market feedback." },
-            { aspect: "Market opportunity", description: "Target market description(s) updated based on market feedback (incl. own positioning in value chain)" },
-            { aspect: "Competition", description: "Updated own positioning in competitive landscape based on market feedback." },
-            { aspect: "Sustainability", description: "Considered how sustainability could be integrated into business to achieve positive impact." }
+          summary: "Market feedback on pricing",
+          criteria: [
+            "Key business assumptions—especially willingness to pay and pricing—validated via customer feedback."
           ]
         },
         {
           level: 6,
-          summary: "Business model validated by target customers (pilot/test sales). Key sustainability metrics proposed.",
-          aspects: [
-            { aspect: "Business model", description: "Business model validated by target customers in realistic business scenario (pilot, test sales, pre-order etc.)." },
-            { aspect: "Market opportunity", description: "Decided on first target market (incl. geographical focus) based on relevant market input." },
-            { aspect: "Competition", description: "Key market differentiators/USPs defined and added to pitch/presentation." },
-            { aspect: "Sustainability", description: "Key sustainability metrics proposed (e.g. carbon footprint, social impact, circularity)." }
+          summary: "Validated by pilot/test sales",
+          criteria: [
+            "Business model tested in a realistic commercial scenario (pre-order, pilot, or test sale)."
           ]
         },
         {
           level: 7,
-          summary: "Business model validated by commercial sales.",
-          aspects: [
-            { aspect: "Business model", description: "Business model validated by first sales on commercial terms to several customers." },
-            { aspect: "Market opportunity", description: "Target market and sales estimates validated by market feedback." },
-            { aspect: "Competition", description: "Market differentiators/USPs validated by market feedback and implemented in marketing and communication." },
-            { aspect: "Sustainability", description: "Sustainability metrics defined (incl. how to monitor and report)." }
+          summary: "Commercial viability (proven sales)",
+          criteria: [
+            "Proven commercial sales (BRL 7): business model validated by first sales on commercial terms to several customers, with target market, sales estimates, and USPs validated by market feedback."
           ]
         },
         {
           level: 8,
-          summary: "Sales and metrics show that business model is viable. Sustainability integrated and used to create business value.",
-          aspects: [
-            { aspect: "Business model", description: "Sales and other metrics show that business model is viable (e.g. regarding profit, growth)" },
-            { aspect: "Market opportunity", description: "Future additional target markets described including international possibilities and markets." },
-            { aspect: "Competition", description: "Implemented continuous competitor monitoring." },
-            { aspect: "Sustainability", description: "Sustainability is integrated into the business and used as a way to create business value and positive impact" }
+          summary: "Viable sales & repeatable growth",
+          criteria: [
+            "Proven commercial sales (BRL 7) scaling into profitable, repeatable growth (BRL 8–9): sales and metrics show business model viability, with sustainability integrated to create business value."
           ]
         },
         {
           level: 9,
-          summary: "Business model proven to meet expectations on profit, growth and sustainability.",
-          aspects: [
-            { aspect: "Business model", description: "Business model is operational and proven as business meets/exceeds expectations on profit, growth, scalability." },
-            { aspect: "Market opportunity", description: "Actively pursuing additional target markets, internationalization strategy in place." },
-            { aspect: "Competition", description: "Expanded competitor monitoring covering new markets and future scenarios." },
-            { aspect: "Sustainability", description: "Operations, growth and sustainability are balanced (validated by sustainability metrics)" }
+          summary: "Commercial viability & scale",
+          criteria: [
+            "Scaling into profitable, repeatable growth (BRL 8–9): business model is operational and proven to meet/exceed expectations on profit, growth, scalability, and balanced sustainability metrics."
           ]
         }
       ]
