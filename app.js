@@ -327,7 +327,8 @@
       throw err;
     }
     if (!res.ok) {
-      throw new Error("Failed to load submissions from database.");
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error || `Failed to load submissions from database (${res.status}).`);
     }
     const data = await res.json();
     return data.submissions || [];
